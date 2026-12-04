@@ -16,7 +16,6 @@ func process_effect(
 		parent_target: Character = null
 ) -> Array[Effect]:
 
-	# Seleccionamos el objetivo usando el sistema existente.
 	var selected: Array[Effect] = await super.process_effect(
 		allies, enemies, handler, parent_target
 	)
@@ -24,28 +23,31 @@ func process_effect(
 	if skill.status != skill.Status.NEW:
 		return []
 
-	var stats = caster.combat_handler.stats
-
-	# Porcentaje de vida de Gigi entre 0 y 1.
-	var health_ratio = clampf(
-		float(stats.health) / maxf(float(stats.max_health), 1.0),
-		0.0,
-		1.0
-	)
-
-	# Calculamos la cantidad de ataques.
-	var hits = maxi(1, ceili(health_ratio * max_hits))
-
 	var result: Array[Effect] = []
 
-	# Creamos un ataque individual por cada golpe.
 	for selected_effect in selected:
+		# Vida del ENEMIGO seleccionado.
+		var enemy = selected_effect.target
+		var stats = enemy.combat_handler.stats
+
+		var health_ratio = clampf(
+			float(stats.health) / maxf(float(stats.max_health), 1.0),
+			0.0,
+			1.0
+		)
+
+		# Ataques según su vida.
+		var hits = maxi(1, ceili(health_ratio * max_hits))
+
+		print("Vida del enemigo: ", health_ratio * 100, "%")
+		print("Ataques generados: ", hits)
+
 		for i in range(hits):
 			var hit = selected_effect.copy() as BocajarroEffect
 
 			hit.skill = skill
 			hit.caster = caster
-			hit.target = selected_effect.target
+			hit.target = enemy
 
 			result.append(hit)
 

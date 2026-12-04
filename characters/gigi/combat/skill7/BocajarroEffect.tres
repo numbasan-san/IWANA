@@ -12,7 +12,7 @@ allow_repetition = false
 
 [resource]
 script = ExtResource("1_nursk")
-max_hits = 5
+max_hits = 6
 defense_debuff = ExtResource("1_056g5")
 type = 0
 percentage_ignored = 0.0

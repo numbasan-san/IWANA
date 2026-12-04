@@ -9,15 +9,21 @@ var max_lifesteal: float = 0.30
 
 
 func on_character_hit(who: Character, effect: Effect):
+	if not effect is DamageEffect:
+		return
+
 	var damage_effect = effect as DamageEffect
 
-	if damage_effect == null:
+	# Solo los ataques de Gigi.
+	if damage_effect.caster != target:
 		return
 
-	if damage_effect.type != DamageEffect.DamageType.PHYSICAL:
+	if who == target:
 		return
 
-	if damage_effect.caster != target or who == target:
+	# Permitir daño físico y de fuego.
+	if damage_effect.type != DamageEffect.DamageType.PHYSICAL \
+	and damage_effect.type != DamageEffect.DamageType.FIRE:
 		return
 
 	var stats = target.combat_handler.stats
@@ -28,12 +34,15 @@ func on_character_hit(who: Character, effect: Effect):
 		1.0
 	)
 
-	# El robo de vida solo funciona por encima del 50%.
+	# Solo funciona por encima de la mitad de vida.
 	if hp_ratio <= 0.5:
 		return
 
-	# Escalar el robo de vida según el HP de Gigi.
-	var factor = (hp_ratio - 0.5) / 0.5
+	var factor = clampf(
+		(hp_ratio - 0.5) / 0.5,
+		0.0,
+		1.0
+	)
 
 	var lifesteal = lerpf(
 		min_lifesteal,
@@ -41,15 +50,17 @@ func on_character_hit(who: Character, effect: Effect):
 		factor
 	)
 
-	# Usar el daño realmente infligido.
 	var healing = maxf(damage_effect.value, 0.0) * lifesteal
 
 	if healing <= 0.0:
 		return
 
-	# Preparar los efectos de curación asociados.
+	# Preparar las curaciones de ChainedEffect.
 	for heal_effect in character_hit_effects:
 		heal_effect.value = healing
-		heal_effect.caster = damage_effect.caster
+		heal_effect.caster = target
+		heal_effect.target = target
+		heal_effect.skill = skill
 
+	# ChainedEffect ejecutará los efectos asociados.
 	hit = not character_hit_effects.is_empty()

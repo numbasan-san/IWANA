@@ -11,7 +11,7 @@ base_value = 10.0
 
 [resource]
 script = ExtResource("1_vpcd8")
-bleeding_damage_bonus = 50.0
+bleeding_damage_bonus = 2.0
 before_turn_effects = Array[Resource("res://combat/effects/effect.gd")]([])
 after_turn_effects = Array[Resource("res://combat/effects/effect.gd")]([SubResource("Resource_t5fwt")])
 unapply_effects = Array[Resource("res://combat/effects/effect.gd")]([])

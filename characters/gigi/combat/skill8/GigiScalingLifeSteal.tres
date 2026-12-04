@@ -1,11 +1,16 @@
-[gd_resource type="Resource" script_class="GigiScalingLifeSteal" load_steps=4 format=3 uid="uid://c6obhk7penxu8"]
+[gd_resource type="Resource" script_class="GigiScalingLifeSteal" load_steps=7 format=3 uid="uid://c6obhk7penxu8"]
 
 [ext_resource type="Script" path="res://characters/gigi/combat/skill8/GigiScalingLifeSteal.gd" id="1_48cm1"]
 [ext_resource type="Script" path="res://combat/effects/instant/heal.gd" id="1_htgvb"]
+[ext_resource type="Resource" uid="uid://b08i77oxgv52d" path="res://combat/effects/buffs/life_steal_data.tres" id="1_xoe0b"]
+[ext_resource type="Script" path="res://combat/targets/target_self.gd" id="3_omn20"]
 
 [sub_resource type="Resource" id="Resource_wty4x"]
 script = ExtResource("1_htgvb")
 base_value = 1.0
+
+[sub_resource type="Resource" id="Resource_ghia8"]
+script = ExtResource("3_omn20")
 
 [resource]
 script = ExtResource("1_48cm1")
@@ -19,6 +24,8 @@ outgoing_effects = Array[Resource("res://combat/effects/effect.gd")]([])
 character_hit_effects = Array[Resource("res://combat/effects/effect.gd")]([SubResource("Resource_wty4x")])
 type = 2
 decrease_duration = 2
-duration = 3
+duration = 5
 stacks = false
+base_data = ExtResource("1_xoe0b")
 base_value = 1.0
+target_type = SubResource("Resource_ghia8")
