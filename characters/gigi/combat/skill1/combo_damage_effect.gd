@@ -11,13 +11,13 @@ func on_cast(caster: Character):
 	var handler = caster.combat_handler
 	var tracker: SkillStreakTracker = null
 
-	# Buscar el contador del personaje.
+	# Look for the character count.
 	for eff in handler.lasting_effects:
 		if eff is SkillStreakTracker:
 			tracker = eff
 			break
 
-	# Si no existe, crearlo.
+	# If doesn't exist, create it
 	if tracker == null:
 		if tracker_template == null:
 			push_error("Falta configurar tracker_template")
@@ -36,7 +36,7 @@ func on_cast(caster: Character):
 
 		handler.add_lasting_effect(tracker)
 
-	# Calcular el aumento de daño.
+	# Increment damage
 	var bonus = maxi(tracker.streak - 1, 0) * bonus_per_use / 100.0
 
 	value *= 1.0 + bonus

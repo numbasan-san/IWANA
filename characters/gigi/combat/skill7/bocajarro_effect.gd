@@ -1,11 +1,9 @@
 
 class_name BocajarroEffect extends DamageEffect
 
-# Número máximo de ataques con la vida completa.
 @export_range(1, 12, 1)
 var max_hits: int = 5
 
-# Efecto de reducción de defensa.
 @export var defense_debuff: BocajarroDefenseDebuff
 
 
@@ -26,7 +24,7 @@ func process_effect(
 	var result: Array[Effect] = []
 
 	for selected_effect in selected:
-		# Vida del ENEMIGO seleccionado.
+
 		var enemy = selected_effect.target
 		var stats = enemy.combat_handler.stats
 
@@ -36,7 +34,7 @@ func process_effect(
 			1.0
 		)
 
-		# Ataques según su vida.
+		# Hits by missing health
 		var hits = maxi(1, ceili(health_ratio * max_hits))
 
 		print("Vida del enemigo: ", health_ratio * 100, "%")
@@ -55,25 +53,20 @@ func process_effect(
 
 
 func on_apply(target: Character):
-	# Aplicar el daño normal.
 	super.on_apply(target)
 
 	if defense_debuff == null:
 		return
 
-	# No aplicamos el debuff a un enemigo derrotado.
 	if target.combat_handler.stats.unconscious:
 		return
 
-	# Crear una instancia independiente del debuff.
 	var debuff = defense_debuff.copy() as BocajarroDefenseDebuff
 
 	debuff.skill = skill
 	debuff.caster = caster
 	debuff.target = target
 
-	# El golpe ya acertó, por lo que agregamos
-	# directamente su efecto secundario.
 	target.combat_handler.add_lasting_effect(debuff)
 	debuff.apply(target)
 

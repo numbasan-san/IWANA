@@ -17,7 +17,7 @@ operation = ">"
 value = 50.0
 percent = true
 
-[sub_resource type="Resource" id="Resource_t0not"]
+[sub_resource type="Resource" id="Resource_kjt0m"]
 script = ExtResource("5_modx3")
 
 [sub_resource type="Resource" id="Resource_2ji0s"]
@@ -35,11 +35,11 @@ condition = SubResource("Resource_ia7k1")
 when_true = ExtResource("6_au6k2")
 when_false = SubResource("Resource_w65t5")
 base_value = 1.0
-target_type = SubResource("Resource_t0not")
+target_type = SubResource("Resource_kjt0m")
 
 [resource]
 script = ExtResource("1_yrdsu")
 name = "Liquido refrigerante"
-description = "si tiene mas de la mitad de la vida, aplica regeneración a sus aliados, si tienes menos de la mitad de la vida te curas y te limpias los stats de fuego"
+description = "Si tiene mas de la mitad de la vida, aplica regeneración a sus aliados, si tienes menos de la mitad de la vida te curas y te limpias los stats de fuego"
 effects = Array[Resource("res://combat/effects/effect.gd")]([SubResource("Resource_e482l")])
 energy_cost = 5

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BurnReleaseEffect" load_steps=4 format=3 uid="uid://bl1ym23k1miim"]
 
-[ext_resource type="Script" path="res://characters/gigi/combat/skill2/BurnReleaseEffect.gd" id="1_oryl7"]
+[ext_resource type="Script" path="res://characters/gigi/combat/skill2/burn_release_effect.gd" id="1_oryl7"]
 [ext_resource type="Script" path="res://combat/targets/target_enemy.gd" id="2_p414d"]
 
 [sub_resource type="Resource" id="Resource_ksbu4"]

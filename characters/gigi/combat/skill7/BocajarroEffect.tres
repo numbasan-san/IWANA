@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="BocajarroEffect" load_steps=5 format=3 uid="uid://cl1rox2rm6jbm"]
 
 [ext_resource type="Resource" uid="uid://sxnmcxay6ni6" path="res://characters/gigi/combat/skill7/BocajarroDefenseDebuff.tres" id="1_056g5"]
-[ext_resource type="Script" path="res://characters/gigi/combat/skill7/BocajarroEffect.gd" id="1_nursk"]
+[ext_resource type="Script" path="res://characters/gigi/combat/skill7/bocajarro_effect.gd" id="1_nursk"]
 [ext_resource type="Script" path="res://combat/targets/target_enemy.gd" id="3_k5lif"]
 
 [sub_resource type="Resource" id="Resource_mgy1h"]

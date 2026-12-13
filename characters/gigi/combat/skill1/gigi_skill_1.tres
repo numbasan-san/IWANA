@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://dpoli8wo1ymvf" path="res://combat/effects/buffs/burning_attack_data.tres" id="3_dy85m"]
 [ext_resource type="Script" path="res://combat/effects/debuffs/burnt.gd" id="3_tvobl"]
 [ext_resource type="Script" path="res://combat/targets/target_self.gd" id="4_wam5n"]
-[ext_resource type="Script" path="res://characters/gigi/combat/skill1/ComboDamageEffect.gd" id="5_pbfnq"]
+[ext_resource type="Script" path="res://characters/gigi/combat/skill1/combo_damage_effect.gd" id="5_pbfnq"]
 [ext_resource type="Script" path="res://combat/targets/target_enemy.gd" id="6_03msn"]
 
 [sub_resource type="Resource" id="Resource_pmcbu"]

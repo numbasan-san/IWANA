@@ -29,14 +29,12 @@ func _refresh_bonuses():
 	var new_precision: int = 0
 
 	if hp_ratio <= 0.5:
-		# Cuánto ha bajado la vida desde el 50%.
 		var low_hp = clampf(
 			(0.5 - hp_ratio) / 0.5,
 			0.0,
 			1.0
 		)
 
-		# Contar las quemaduras activas de Gigi.
 		var burns: int = 0
 
 		for eff in target.combat_handler.lasting_effects:
@@ -55,7 +53,6 @@ func _refresh_bonuses():
 			+ precision_per_burn * burns
 		)
 
-	# Actualizar únicamente la diferencia de precisión.
 	stats.precision += new_precision - applied_precision
 
 	applied_precision = new_precision
@@ -69,7 +66,6 @@ func on_outgoing(effect: Effect):
 	if effect.caster != target:
 		return
 
-	# Actualizar según la vida y quemaduras actuales.
 	_refresh_bonuses()
 
 	if effect.is_critical:
@@ -81,8 +77,6 @@ func on_outgoing(effect: Effect):
 		100.0
 	)
 
-	# DamageEffect.on_cast() ya hizo la tirada normal.
-	# Esta segunda tirada añade la bonificación restante.
 	var remaining = 100.0 - base_chance
 
 	if remaining <= 0.0:

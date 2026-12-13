@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ComboDamageEffect" load_steps=5 format=3 uid="uid://bis3a5ddhtq8e"]
 
-[ext_resource type="Script" path="res://characters/gigi/combat/skill1/ComboDamageEffect.gd" id="1_tjdfa"]
+[ext_resource type="Script" path="res://characters/gigi/combat/skill1/combo_damage_effect.gd" id="1_tjdfa"]
 [ext_resource type="Script" path="res://combat/targets/target_self.gd" id="2_qwamv"]
 [ext_resource type="Resource" uid="uid://wrs4bjsmh8xe" path="res://characters/gigi/combat/skill1/SkillStreakTracker.tres" id="3_tvgnw"]
 

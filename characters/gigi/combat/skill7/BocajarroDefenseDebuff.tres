@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BocajarroDefenseDebuff" load_steps=4 format=3 uid="uid://sxnmcxay6ni6"]
 
-[ext_resource type="Script" path="res://characters/gigi/combat/skill7/BocajarroDefenseDebuff.gd" id="1_7matb"]
+[ext_resource type="Script" path="res://characters/gigi/combat/skill7/bocajarro_defense_debuff.gd" id="1_7matb"]
 [ext_resource type="Script" path="res://combat/targets/target_enemy.gd" id="2_qwes0"]
 
 [sub_resource type="Resource" id="Resource_sm0na"]
