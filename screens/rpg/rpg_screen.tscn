@@ -12,7 +12,7 @@
 [ext_resource type="Resource" uid="uid://bjryq23ok6dv7" path="res://audio_tracks/halls_track.tres" id="8_em7p5"]
 [ext_resource type="AnimationLibrary" uid="uid://b423bn5ptarkn" path="res://music_play_animations.res" id="9_hcj0u"]
 [ext_resource type="AnimationLibrary" uid="uid://k7u1xrby60xn" path="res://music_stop_animations.res" id="10_nldw3"]
-[ext_resource type="PackedScene" uid="uid://c2wujg8des62r" path="res://combat/minigames/undyne.tscn" id="13_g6lav"]
+[ext_resource type="PackedScene" uid="uid://cdcp05k8js2m5" path="res://scenes/menus/game_menu/minigame_menu.tscn" id="12_sn8gc"]
 
 [sub_resource type="Animation" id="Animation_pqilx"]
 resource_name = "Hide"
@@ -153,12 +153,6 @@ offset_bottom = 5.0
 scale = Vector2(2, 2)
 metadata/_edit_use_anchors_ = true
 
-[node name="pause_layer" type="CanvasLayer" parent="."]
-process_mode = 3
-
-[node name="pause_menu" parent="pause_layer" instance=ExtResource("5_y5v2l")]
-visible = false
-
 [node name="game_layer" type="CanvasLayer" parent="."]
 process_mode = 3
 
@@ -186,18 +180,14 @@ process_mode = 3
 
 [node name="zone_layer" parent="zone_layer" instance=ExtResource("7_u0u1g")]
 
-[node name="undyne" type="CanvasLayer" parent="."]
-visible = false
+[node name="minigame_layer" type="CanvasLayer" parent="."]
 
-[node name="undyne" parent="undyne" instance=ExtResource("13_g6lav")]
+[node name="minigame_menu" parent="minigame_layer" instance=ExtResource("12_sn8gc")]
+
+[node name="pause_layer" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="pause_menu" parent="pause_layer" instance=ExtResource("5_y5v2l")]
 visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(2.5, 2.5)
 
 [editable path="Audio"]

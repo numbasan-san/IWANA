@@ -1,11 +1,11 @@
 [gd_scene load_steps=9 format=3 uid="uid://c2wujg8des62r"]
 
-[ext_resource type="Script" path="res://combat/minigames/undyne.gd" id="1_70fuf"]
+[ext_resource type="Script" path="res://combat/minigames/undyne/undyne.gd" id="1_70fuf"]
 [ext_resource type="Texture2D" uid="uid://ct4ht2pky5628" path="res://assets/Assests de Pruebas/soul.png" id="1_umui2"]
-[ext_resource type="Script" path="res://combat/minigames/undyne_soul.gd" id="2_soul"]
-[ext_resource type="Script" path="res://combat/minigames/undyne_barrier.gd" id="3_barrier"]
-[ext_resource type="Script" path="res://combat/minigames/undyne_projectile_spawner.gd" id="4_spawner"]
-[ext_resource type="PackedScene" uid="uid://cxpj0gay7d2gq" path="res://combat/minigames/undyne_projectile.tscn" id="5_proj"]
+[ext_resource type="Script" path="res://combat/minigames/minigame_soul.gd" id="2_soul"]
+[ext_resource type="Script" path="res://combat/minigames/undyne/undyne_barrier.gd" id="3_barrier"]
+[ext_resource type="Script" path="res://combat/minigames/undyne/undyne_projectile_spawner.gd" id="4_spawner"]
+[ext_resource type="PackedScene" uid="uid://cxpj0gay7d2gq" path="res://combat/minigames/undyne/undyne_projectile.tscn" id="5_proj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_soul"]
 radius = 8.0
@@ -137,6 +137,9 @@ position = Vector2(0, -175)
 script = ExtResource("4_spawner")
 projectile_scene = ExtResource("5_proj")
 direction_name = "up"
+base_speed = null
+speed_variance = null
+damage = null
 
 [node name="ColorRect" type="ColorRect" parent="ProjectileSpawner"]
 anchors_preset = 8
@@ -158,6 +161,9 @@ position = Vector2(0, 175)
 script = ExtResource("4_spawner")
 projectile_scene = ExtResource("5_proj")
 direction_name = "down"
+base_speed = null
+speed_variance = null
+damage = null
 
 [node name="ColorRect" type="ColorRect" parent="ProjectileSpawner2"]
 anchors_preset = 8
@@ -179,6 +185,9 @@ position = Vector2(-175, 0)
 script = ExtResource("4_spawner")
 projectile_scene = ExtResource("5_proj")
 direction_name = "left"
+base_speed = null
+speed_variance = null
+damage = null
 
 [node name="ColorRect" type="ColorRect" parent="ProjectileSpawner3"]
 anchors_preset = 8
@@ -200,6 +209,9 @@ position = Vector2(175, 0)
 script = ExtResource("4_spawner")
 projectile_scene = ExtResource("5_proj")
 direction_name = "right"
+base_speed = null
+speed_variance = null
+damage = null
 
 [node name="ColorRect" type="ColorRect" parent="ProjectileSpawner4"]
 anchors_preset = 8

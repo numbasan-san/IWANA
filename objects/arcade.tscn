@@ -1,10 +1,10 @@
 [gd_scene load_steps=6 format=3 uid="uid://lxi3xlxkc6yo"]
 
 [ext_resource type="Texture2D" uid="uid://cqi2nllsseel2" path="res://assets/Assests de Pruebas/arcade pixel art.png" id="1_fdxsj"]
-[ext_resource type="Script" path="res://script/combat/undyne.gd" id="2_uckmr"]
+[ext_resource type="Script" path="res://combat/minigames/arcade.gd" id="2_ccw7f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vvite"]
-size = Vector2(271.112, 168.889)
+size = Vector2(357.778, 328.889)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_m6gej"]
 
@@ -21,9 +21,10 @@ texture = ExtResource("1_fdxsj")
 scale = Vector2(0.45, 0.45)
 collision_layer = 2
 collision_mask = 2
-script = ExtResource("2_uckmr")
+script = ExtResource("2_ccw7f")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 80)
 shape = SubResource("RectangleShape2D_vvite")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]

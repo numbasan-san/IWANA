@@ -1,0 +1,102 @@
+[gd_scene load_steps=5 format=3 uid="uid://uy2sengtsdum"]
+
+[ext_resource type="Script" path="res://combat/minigames/minigames_menu.gd" id="1_oem10"]
+[ext_resource type="PackedScene" uid="uid://c2wujg8des62r" path="res://combat/minigames/undyne/undyne.tscn" id="2_14ajb"]
+[ext_resource type="PackedScene" uid="uid://djtm8h0d20gl5" path="res://combat/minigames/bullethell/bullethell.tscn" id="2_a0oal"]
+[ext_resource type="PackedScene" uid="uid://dkj55bqyedm3a" path="res://combat/minigames/galaga/galaga.tscn" id="3_galaga"]
+
+[node name="minigames_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oem10")
+
+[node name="menu" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -325.5
+offset_top = -177.5
+offset_right = 325.5
+offset_bottom = 177.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="buttons" type="HBoxContainer" parent="menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="undyne_btn" type="Button" parent="menu/buttons"]
+layout_mode = 2
+text = "Undyne"
+
+[node name="bullethell_btn" type="Button" parent="menu/buttons"]
+layout_mode = 2
+text = "Bullethell"
+
+[node name="galaga_btn" type="Button" parent="menu/buttons"]
+layout_mode = 2
+text = "Galaga"
+
+[node name="game_area" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="undyne" parent="game_area" instance=ExtResource("2_14ajb")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.3, 2.3)
+
+[node name="bullethell" parent="game_area" instance=ExtResource("2_a0oal")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+
+[node name="galaga" parent="game_area" instance=ExtResource("3_galaga")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 19.0
+offset_right = 50.0
+offset_bottom = 50.0
+text = "X"

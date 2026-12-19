@@ -1,0 +1,129 @@
+[gd_scene load_steps=7 format=3 uid="uid://djtm8h0d20gl5"]
+
+[ext_resource type="Script" path="res://combat/minigames/minigame_soul.gd" id="1_2synm"]
+[ext_resource type="Script" path="res://combat/minigames/bullethell/bullethell.gd" id="1_pqlra"]
+[ext_resource type="Texture2D" uid="uid://ct4ht2pky5628" path="res://assets/Assests de Pruebas/soul.png" id="2_5dkcb"]
+[ext_resource type="Script" path="res://combat/minigames/bullethell/bullethell_spawner.gd" id="3_wiy03"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ayodo"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pjplo"]
+size = Vector2(418, 31)
+
+[node name="bullethell" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pqlra")
+
+[node name="Soul" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 32
+script = ExtResource("1_2synm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Soul"]
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("2_5dkcb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Soul"]
+shape = SubResource("CircleShape2D_ayodo")
+
+[node name="projectile_spawner" type="Node2D" parent="."]
+position = Vector2(0, -173)
+script = ExtResource("3_wiy03")
+
+[node name="wall_top" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -211.0
+offset_top = -208.5
+offset_right = 207.0
+offset_bottom = -177.5
+mouse_filter = 2
+color = Color(0.35, 0.35, 0.4, 1)
+
+[node name="wall1" type="Area2D" parent="."]
+position = Vector2(-2, 191)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall1"]
+shape = SubResource("RectangleShape2D_pjplo")
+
+[node name="ColorRect" type="ColorRect" parent="wall1"]
+offset_left = -209.0
+offset_top = -12.5
+offset_right = 209.0
+offset_bottom = 18.5
+mouse_filter = 2
+color = Color(0.35, 0.35, 0.4, 1)
+
+[node name="wall3" type="Area2D" parent="."]
+position = Vector2(220, 0)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall3"]
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_pjplo")
+
+[node name="ColorRect" type="ColorRect" parent="wall3"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 18.0
+offset_top = -209.0
+offset_right = 436.0
+offset_bottom = -178.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5708
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.35, 0.35, 0.4, 1)
+
+[node name="wall4" type="Area2D" parent="."]
+position = Vector2(-226, 0)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall4"]
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_pjplo")
+
+[node name="ColorRect" type="ColorRect" parent="wall4"]
+offset_left = 15.0
+offset_top = -209.0
+offset_right = 433.0
+offset_bottom = -178.0
+rotation = 1.5708
+mouse_filter = 2
+color = Color(0.35, 0.35, 0.4, 1)
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="LifeLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = -150.0
+offset_top = -260.0
+offset_right = 150.0
+offset_bottom = -230.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Vida: 5 / 5"
+horizontal_alignment = 1

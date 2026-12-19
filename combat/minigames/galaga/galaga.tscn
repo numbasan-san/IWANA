@@ -1,0 +1,149 @@
+[gd_scene load_steps=7 format=3 uid="uid://dkj55bqyedm3a"]
+
+[ext_resource type="Script" path="res://combat/minigames/galaga/galaga.gd" id="1_m460w"]
+[ext_resource type="Script" path="res://combat/minigames/minigame_soul.gd" id="2_430o3"]
+[ext_resource type="Texture2D" uid="uid://ct4ht2pky5628" path="res://assets/Assests de Pruebas/soul.png" id="3_ub2se"]
+[ext_resource type="PackedScene" uid="uid://cdnt1cn8hdpgc" path="res://combat/minigames/galaga/enemy.tscn" id="4_d71yh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7csjr"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fm1hk"]
+size = Vector2(556, 31)
+
+[node name="galaga" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m460w")
+
+[node name="Soul" type="Area2D" parent="."]
+position = Vector2(-54, 148)
+collision_layer = 32
+collision_mask = 32
+script = ExtResource("2_430o3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Soul"]
+rotation = 3.14159
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("3_ub2se")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Soul"]
+shape = SubResource("CircleShape2D_7csjr")
+
+[node name="Enemy" parent="." instance=ExtResource("4_d71yh")]
+
+[node name="wall1" type="Area2D" parent="."]
+position = Vector2(-44, 283)
+disable_mode = 2
+collision_layer = 32
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall1"]
+position = Vector2(50, -6.5)
+shape = SubResource("RectangleShape2D_fm1hk")
+
+[node name="ColorRect" type="ColorRect" parent="wall1"]
+offset_left = -212.0
+offset_top = -23.0
+offset_right = 206.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.35, 0.35, 0.4, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="wall2" type="Area2D" parent="."]
+position = Vector2(-44, -304)
+disable_mode = 2
+collision_layer = 32
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall2"]
+position = Vector2(-1, -6.5)
+shape = SubResource("RectangleShape2D_fm1hk")
+
+[node name="ColorRect" type="ColorRect" parent="wall2"]
+offset_left = -212.0
+offset_top = -23.0
+offset_right = 206.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.35, 0.35, 0.4, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="wall3" type="Area2D" parent="."]
+position = Vector2(174, -122)
+disable_mode = 2
+collision_layer = 32
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall3"]
+position = Vector2(7.00226, 103)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_fm1hk")
+
+[node name="ColorRect" type="ColorRect" parent="wall3"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 22.0023
+offset_top = -208.0
+offset_right = 644.002
+offset_bottom = -177.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5708
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.35, 0.35, 0.4, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="wall4" type="Area2D" parent="."]
+position = Vector2(-272, -122)
+disable_mode = 2
+collision_layer = 32
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall4"]
+position = Vector2(-0.000366211, 102.5)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_fm1hk")
+
+[node name="ColorRect" type="ColorRect" parent="wall4"]
+offset_left = 15.0
+offset_top = -209.0
+offset_right = 637.0
+offset_bottom = -178.0
+rotation = 1.5708
+mouse_filter = 2
+color = Color(0.35, 0.35, 0.4, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="LifeLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = -461.0
+offset_top = 344.0
+offset_right = -161.0
+offset_bottom = 381.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Vida: 3 / 3"
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
